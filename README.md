@@ -49,3 +49,4 @@ docker-compose up --build
 
 This repository is set up with GitHub Actions to automatically run tests and build Docker images on commits and pull requests. The CI/CD configuration can be found in the `.github/workflows` directory.
 CI/CD Pipeline Test
+Testing CI/CD setup
