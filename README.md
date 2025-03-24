@@ -51,3 +51,4 @@ This repository is set up with GitHub Actions to automatically run tests and bui
 CI/CD Pipeline Test
 Testing CI/CD setup
 CI/CD Pipeline Test
+Triggering pipeline
