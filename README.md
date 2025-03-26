@@ -10,7 +10,7 @@ This repository is a sample Python project designed to demonstrate the implement
 - **docker-compose.yml**: Orchestrates the dockerfile
 
 ## Getting Started
-# Testing CI/CD Trigger
+# Testing CI/CD Triggerr
 
 ### Prerequisites
 
