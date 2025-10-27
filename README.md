@@ -52,3 +52,7 @@ This repository is set up with GitHub Actions to automatically run tests and bui
 ```bash
 Trigger CI test
 ```
+
+git add Karthik.
+git commit -m "CI/CD pipeline setup completed"
+git push -u origin assignment-work
