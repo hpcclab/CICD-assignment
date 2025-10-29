@@ -28,10 +28,21 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       # Step 3: Lint Python code
-      #### 
+      - name: Lint Python code
+        run: |
+          pip install flake8
+          flake8 .
 
       # Step 4: Run Python tests
-      ####
+      - name: Run Python tests
+        run: |
+          if [ -f pytest.ini ] || ls tests >/dev/null 2>&1; then
+            pip install pytest
+            pytest -q
+          else
+            echo "No tests found, skipping tests."
+          fi
+
 
   deploy:
     name: Deploy & Push to Docker Hub
@@ -55,11 +66,21 @@ jobs:
     # add the Environment name to the deploy job above (important step)
     # https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
     #### 
+        - name: Build Docker Image
+          run: |
+            docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/backend_flask:latest .
 
     # Step 8: # Log in to Docker Hub
     #### 
+        - name: Log in to Docker Hub
+          env:
+            DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          run: |
+            echo "$DOCKERHUB_TOKEN" | docker login --username ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
 
 
     # Step 8: Push docker image to dockerhub
     ####
-    
+        - name: Push Docker Image
+          run: |
+            docker push ${{ secrets.DOCKERHUB_USERNAME }}/backend_flask:latest
