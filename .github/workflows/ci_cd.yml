@@ -43,10 +43,10 @@ jobs:
             echo "No tests found, skipping tests."
           fi
 
-
   deploy:
     name: Deploy & Push to Docker Hub
     needs: [backend_flask]
+    environment: configure PROD
     runs-on: ubuntu-latest
     # Important step - add your environment name
     # environment: PROD
@@ -68,7 +68,7 @@ jobs:
     #### 
         - name: Build Docker Image
           run: |
-            docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/backend_flask:latest .
+           docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/backend_flask:latest .
 
     # Step 8: # Log in to Docker Hub
     #### 
@@ -77,10 +77,8 @@ jobs:
             DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
           run: |
             echo "$DOCKERHUB_TOKEN" | docker login --username ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
-
-
     # Step 8: Push docker image to dockerhub
     ####
         - name: Push Docker Image
           run: |
-            docker push ${{ secrets.DOCKERHUB_USERNAME }}/backend_flask:latest
+           docker push ${{ secrets.DOCKERHUB_USERNAME }}/backend_flask:latest
